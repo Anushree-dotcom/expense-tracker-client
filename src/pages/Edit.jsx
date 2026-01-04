@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import axios from "axios";
 import { toast } from 'react-toastify';
+import { baseUrl } from '../api';
 
 export default function Edit() {
   // const params=useParams()
@@ -18,7 +19,7 @@ export default function Edit() {
   const [isLoading,setIsLoading]= useState(false)
   const fetchSingleExpenses=async()=>{
     try {
-      const res=await axios.get(`http://localhost:7000/api/expense/view/${id}`)
+      const res=await axios.get(`${baseUrl}/api/expense/view/${id}`)
       console.log(res.data)
       if (res.data.success) {
         setFormData(res.data.expensedetails)
@@ -36,7 +37,7 @@ export default function Edit() {
     // console.log(formData)
     setIsLoading(true)
     try {
-      const res= await axios.put(`http://localhost:7000/api/expense/edit/${id}`,formData)
+      const res= await axios.put(`${baseUrl}/api/expense/edit/${id}`,formData)
       // console.log(res)
       if (res.data.success) {
         toast(res.data.message)
